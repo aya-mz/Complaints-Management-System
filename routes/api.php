@@ -1,7 +1,12 @@
 <?php
 
+use App\Http\Controllers\AuthAdminsController;
+use App\Http\Controllers\AuthUsersController;
+use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+use function PHPUnit\Framework\returnValue;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,4 +21,16 @@ use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
+});
+Route::post('/AdminLogin',[AuthAdminsController::class,'login']);
+Route::middleware(['auth:sanctum','ensure.admin'])->group(function () {
+    Route::get('/check',[Controller::class,'admin']);
+});
+
+Route::post('Login',[AuthUsersController::class,'Login']);
+Route::middleware(['auth:sanctum','ensure.user'])->group(function(){
+    Route::get('/UserCheck',[Controller::class,'user']);
+});
+
+Route::middleware(['auth:sanctum','ensure.employee'])->group(function(){
 });
