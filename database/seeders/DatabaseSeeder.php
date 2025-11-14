@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UsersSeeder::class,
             AdminsSeeder::class,
+            GovernmentsSeeder::class,
         ]);
     }
 }

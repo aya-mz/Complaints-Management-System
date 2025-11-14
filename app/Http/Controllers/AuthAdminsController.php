@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Http\Requests\AdminLoginRequest;
 use App\Models\admin;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Symfony\Component\HttpFoundation\JsonResponse;
 
 class AuthAdminsController extends Controller
 {
@@ -25,5 +27,14 @@ class AuthAdminsController extends Controller
             'message'=>'You has Logged in successfully..',
             'data'=>$data   
         ]);        
+    }
+
+   public function logout(): JsonResponse {
+        Auth::user()->currentAccessToken()->delete();
+        return response()->json([
+            'status'=>1,
+            'data'=>[],
+            'message'=>'logged out successfully'
+        ]);
     }
 }
