@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('governments', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->string('name')->unique();
             $table->string('contact_email')->unique();
             $table->string('description');
             $table->string('governorate');

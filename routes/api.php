@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthAdminsController;
 use App\Http\Controllers\AuthEmployeesController;
 use App\Http\Controllers\AuthUsersController;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\GovernmentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -29,6 +30,11 @@ Route::post('/AdminLogin',[AuthAdminsController::class,'login']);
 Route::middleware(['auth:sanctum','ensure.admin'])->group(function () {
     Route::get('/AdminLogout',[AuthAdminsController::class,'logout']);
     Route::get('/check',[Controller::class,'admin']);
+    Route::get('/governments', [GovernmentController::class, 'index']);
+    Route::get('/governments/{id}', [GovernmentController::class, 'show']);
+    Route::post('/governments', [GovernmentController::class, 'store']);
+    Route::put('/governments/{id}', [GovernmentController::class, 'update']);
+    Route::delete('/governments/{id}', [GovernmentController::class, 'destroy']);
 });
 
 //-------------------users Api----------------------------
