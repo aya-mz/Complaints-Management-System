@@ -121,19 +121,18 @@ class AuthUsersController extends Controller
                         'message'=>$message
                         ],500);
                 }        
-                $email=$user['email'];
-                $code=rand(1000,9999);
-                Mail::raw("Your verification code is: $code", function ($message) use ($email) {
-                    $message->to($email)
-                    ->subject('Email Verification Code');
-                });
-                $user->OTP_code=$code;
+                $token=$user->createToken("API TOKEN")->plainTextToken;
+                $user->is_active=true;
                 $user->trying_count=0;
                 $user->updated_at=Carbon::now();
                 $user->save();
+                $data=[];
+                $data['user']=$user;
+                $data['token']=$token;
                 return response()->json([
-                    'message'=>'OTP code sent.',
-                    'data'=>$user
+                    'status'=>1,
+                    'data'=>$data,
+                    'message'=>'User logged in successfully'
                 ]);
             }
             else {
@@ -162,19 +161,18 @@ class AuthUsersController extends Controller
                         'message'=>$message
                     ],500);
                 }
-                $email=$user['email'];
-                $code=rand(1000,9999);
-                Mail::raw("Your verification code is: $code", function ($message) use ($email) {
-                    $message->to($email)
-                    ->subject('Email Verification Code');
-                });
-                $user->OTP_code=$code;
+                $token=$user->createToken("API TOKEN")->plainTextToken;
+                $user->is_active=true;
                 $user->trying_count=0;
                 $user->updated_at=Carbon::now();
                 $user->save();
+                $data=[];
+                $data['user']=$user;
+                $data['token']=$token;
                 return response()->json([
-                    'message'=>'OTP code sent.',
-                    'data'=>$user
+                    'status'=>1,
+                    'data'=>$data,
+                    'message'=>'User logged in successfully'
                 ]);
             }
             else {
