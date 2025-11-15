@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CreateEmployeesRequest;
+use App\Http\Requests\UpdateEmployeesRequest;
 use App\Models\employee;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class EmployeesController extends Controller
 {
@@ -34,19 +37,9 @@ class EmployeesController extends Controller
         ]);
     }
 
-    public function store(Request $request): JsonResponse
+    public function store(CreateEmployeesRequest $request): JsonResponse
     {
-        $validated = $request->validate([
-            'first_name' => 'required|string',
-            'father_name' => 'required|string',
-            'last_name' => 'required|string',
-            'Government_id' => 'required|integer|exists:governments,id',
-            'email' => 'required|email|unique:employees,email',
-            'is_active' => 'boolean',
-            'password' => 'required|string|min:6',
-        ]);
-
-        $employee = Employee::create($validated);
+        $employee = Employee::create($request->validated());
 
         return response()->json([
             'status' => 1,
@@ -55,8 +48,7 @@ class EmployeesController extends Controller
         ], 201);
     }
 
-    // 🟧 Update Employee
-    public function update(Request $request, $id): JsonResponse
+    public function update(UpdateEmployeesRequest $request, $id): JsonResponse
     {
         $employee = Employee::find($id);
 
@@ -67,17 +59,14 @@ class EmployeesController extends Controller
             ], 404);
         }
 
-        $validated = $request->validate([
-            'first_name' => 'string',
-            'father_name' => 'string',
-            'last_name' => 'string',
-            'Government_id' => 'integer|exists:governments,id',
-            'email' => 'email|unique:employees,email,' . $id,
-            'is_active' => 'boolean',
-            'password' => 'string|min:6',
+        $employee->update([
+            'first_name' => $request->first_name,
+            'father_name' => $request->father_name,
+            'last_name' => $request->last_name,
+            'email' => $request->email,
+            'government_id' => $request->government_id,
+            'is_active' => $request->is_active
         ]);
-
-        $employee->update($validated);
 
         return response()->json([
             'status' => 1,
@@ -86,7 +75,6 @@ class EmployeesController extends Controller
         ]);
     }
 
-    // 🟥 Delete Employee
     public function destroy($id): JsonResponse
     {
         $employee = Employee::find($id);

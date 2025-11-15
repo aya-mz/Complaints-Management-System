@@ -19,5 +19,12 @@ class UsersSeeder extends Seeder
             'phone_number'=>'0940759183',
             'password'=>12345678,
         ]);
+
+        User::query()->create([
+            'name'=>'mona',
+            'email'=>'monadakheel8@gmail.com',
+            'phone_number'=>'12345678',
+            'password'=>987654321,
+        ]);
     }
 }
