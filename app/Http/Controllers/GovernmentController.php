@@ -61,15 +61,7 @@ class GovernmentController extends Controller
             ], 404);
         }
 
-        $agency->update([
-                'name'=> $request->name,
-                'contact_email'=> $request->contact_email,
-                'description' => $request->description,
-                'governorate' => $request->governorate,
-                'is_active' => $request->is_active,
-            ]
-            );
-
+        $agency->update([$request->validated()]);
         return response()->json([
             'status' => 1,
             'message' => 'Government agency updated successfully ',
