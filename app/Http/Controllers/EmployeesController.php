@@ -7,8 +7,6 @@ use App\Http\Requests\CreateEmployeesRequest;
 use App\Http\Requests\UpdateEmployeesRequest;
 use App\Models\employee;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Hash;
 
 #[RoleRequired('admin')]
 class EmployeesController extends Controller
@@ -61,14 +59,7 @@ class EmployeesController extends Controller
             ], 404);
         }
 
-        $employee->update([
-            'first_name' => $request->first_name,
-            'father_name' => $request->father_name,
-            'last_name' => $request->last_name,
-            'email' => $request->email,
-            'government_id' => $request->government_id,
-            'is_active' => $request->is_active
-        ]);
+        $employee->update([$request->validated()]);
 
         return response()->json([
             'status' => 1,
