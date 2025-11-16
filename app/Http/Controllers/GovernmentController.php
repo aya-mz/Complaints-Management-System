@@ -1,12 +1,14 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Aspects\RoleRequired;
 use App\Http\Requests\CreateGovernmentRequest;
 use App\Http\Requests\UpdateGovernmentRequest;
 use App\Models\Government;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Validation\ValidationException;
 
+#[RoleRequired('admin')]
 class GovernmentController extends Controller
 {
     public function index(): JsonResponse

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Aspects\RoleRequired;
 use App\Http\Requests\CreateEmployeesRequest;
 use App\Http\Requests\UpdateEmployeesRequest;
 use App\Models\employee;
@@ -9,6 +10,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 
+#[RoleRequired('admin')]
 class EmployeesController extends Controller
 {
 
