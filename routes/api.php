@@ -4,6 +4,8 @@ use App\Http\Controllers\AuthAdminsController;
 use App\Http\Controllers\AuthEmployeesController;
 use App\Http\Controllers\AuthUsersController;
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\EmployeesController;
+use App\Http\Controllers\GovernmentController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -25,6 +27,10 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::post('/AdminLogin',[AuthAdminsController::class,'login']);
+Route::middleware(['auth:sanctum','ensure.admin'])->group(function () {
+    Route::get('/AdminLogout',[AuthAdminsController::class,'logout']);
+    Route::get('/check',[Controller::class,'admin']);
+});
 
 Route::post('Register',[AuthUsersController::class,'Register']);
 Route::post('Register/SendOTP',[AuthUsersController::class,'SendOTP']);
@@ -39,4 +45,10 @@ Route::middleware(['auth:sanctum','hasRole'])->group(function () {
     Route::get('/EmployeeCheck',[Controller::class,'employee']);
     Route::get('/check',[Controller::class,'admin']);
     Route::get('/logout',[AuthUsersController::class,'logout']);
+});
+
+//-------------------employees Api------------------------------
+Route::post('/EmployeeLogin',[AuthEmployeesController::class,'Login']);
+Route::middleware(['auth:sanctum','ensure.employee'])->group(function(){
+    Route::get('/EmployeeLogout',[AuthEmployeesController::class,'logout']);
 });
