@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Aspects\OTPHandler;
+use App\Aspects\RoleRequired;
 use App\Http\Requests\RESendOTPCodeRequest;
 use App\Http\Requests\SendOTPCodeRequest;
 use App\Http\Requests\UserLoginRequest;
@@ -15,6 +17,7 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 
 class AuthUsersController extends Controller
 {
+    #[OTPHandler]
     public function Register(UserRegisterRequest $request){
         $user=User::query()->where('email','=',$request['email'])->where('phone_number','=',$request['phone_number'])->first();
         //return $user;
@@ -38,23 +41,24 @@ class AuthUsersController extends Controller
             }
             User::query()->find($a['id'])->delete();
         }
-        $code=rand(1000,9999);
-        $email=$request['email'];
-        Mail::raw("Your verification code is: $code", function ($message) use ($email) {
-            $message->to($email)
-                    ->subject('Email Verification Code');
-        });
         $user=User::query()->create([
             'name'=>$request['name'],
             'email'=>$request['email'],
             'phone_number'=>$request['phone_number'],
             'password'=>$request['password'],
-            'OTP_code'=>$code
-        ]);
-        return response()->json([
-            'message'=>'OTP code sent.',
-            'data'=>$user
-        ]);
+            'OTP_code'=>null
+        ]);       
+        return $user;
+        // $email=$request['email'];
+        // Mail::raw("Your verification code is: $code", function ($message) use ($email) {
+        //     $message->to($email)
+        //             ->subject('Email Verification Code');
+        // });
+
+        // return response()->json([
+        //     'message'=>'OTP code sent.',
+        //     'data'=>$user
+        // ]);
     }
 
     public function SendOTP(SendOTPCodeRequest $request){
@@ -183,6 +187,7 @@ class AuthUsersController extends Controller
        }
     }
 
+    #[RoleRequired('user')]
    public function logout(): JsonResponse
     {
         Auth::user()->currentAccessToken()->delete();

@@ -24,25 +24,19 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-//-------------------admin Api----------------------------
 Route::post('/AdminLogin',[AuthAdminsController::class,'login']);
-Route::middleware(['auth:sanctum','ensure.admin'])->group(function () {
-    Route::get('/AdminLogout',[AuthAdminsController::class,'logout']);
-    Route::get('/check',[Controller::class,'admin']);
-});
 
-//-------------------users Api----------------------------
 Route::post('Register',[AuthUsersController::class,'Register']);
 Route::post('Register/SendOTP',[AuthUsersController::class,'SendOTP']);
 Route::post('Register/ReSendOTP',[AuthUsersController::class,'ReSendOTP']);
 Route::post('Login',[AuthUsersController::class,'Login']);
-Route::middleware(['auth:sanctum','ensure.user'])->group(function(){
-    Route::get('/logout',[AuthUsersController::class,'logout']);
-    Route::get('/UserCheck',[Controller::class,'user']);
-});
 
-//-------------------employees Api------------------------------
 Route::post('/EmployeeLogin',[AuthEmployeesController::class,'Login']);
-Route::middleware(['auth:sanctum','ensure.employee'])->group(function(){
-    Route::get('/EmployeeLogout',[AuthEmployeesController::class,'logout']);
+
+
+Route::middleware(['auth:sanctum','hasRole'])->group(function () { 
+    Route::get('/UserCheck',[Controller::class,'user']);
+    Route::get('/EmployeeCheck',[Controller::class,'employee']);
+    Route::get('/check',[Controller::class,'admin']);
+    Route::get('/logout',[AuthUsersController::class,'logout']);
 });

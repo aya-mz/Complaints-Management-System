@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Aspects\RoleRequired;
 use App\Http\Requests\AdminLoginRequest;
 use App\Models\admin;
 use Illuminate\Http\Request;
@@ -19,7 +20,7 @@ class AuthAdminsController extends Controller
                 'data'=>0
             ],500);
         }
-        $token=$admin->createToken("admin-token")->plainTextToken;
+        $token=$admin->createToken("API TOKEN")->plainTextToken;
         $data=[];
         $data['admin']=$admin;
         $data['token']=$token;
@@ -29,6 +30,7 @@ class AuthAdminsController extends Controller
         ]);        
     }
 
+    #[RoleRequired('admin')]
    public function logout(): JsonResponse {
         Auth::user()->currentAccessToken()->delete();
         return response()->json([

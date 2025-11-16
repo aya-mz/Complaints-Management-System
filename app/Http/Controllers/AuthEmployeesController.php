@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Aspects\RoleRequired;
 use App\Http\Requests\EmployeeLoginRequest;
 use App\Models\employee;
 use Illuminate\Http\Request;
@@ -19,7 +20,7 @@ class AuthEmployeesController extends Controller
                 'data'=>0
             ],500);
         }
-        $token=$employee->createToken("employee-token")->plainTextToken;
+        $token=$employee->createToken("API TOKEN")->plainTextToken;
         $data=[];
         $data['employee']=$employee;
         $data['token']=$token;
@@ -29,6 +30,7 @@ class AuthEmployeesController extends Controller
         ]);
     }
 
+    #[RoleRequired('employee')]
     public function logout(): JsonResponse
     {
         Auth::user()->currentAccessToken()->delete();
