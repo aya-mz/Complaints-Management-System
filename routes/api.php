@@ -41,15 +41,16 @@ Route::middleware(['auth:sanctum','hasRole'])->group(function () {
     Route::get('/EmployeeCheck',[Controller::class,'employee']);
     Route::get('/check',[Controller::class,'admin']);
     Route::get('/logout',[AuthUsersController::class,'logout']);
-    //-------------------governments Api----------------------------
+    //-------------------CRUD-governments Api----------------------------
     Route::get('/governments', [GovernmentController::class, 'index']);
     Route::get('/governments/{id}', [GovernmentController::class, 'show']);
     Route::post('/governments', [GovernmentController::class, 'store']);
     Route::put('/governments/{id}', [GovernmentController::class, 'update']);
     Route::delete('/governments/{id}', [GovernmentController::class, 'destroy']);
-    //-------------------employees Api----------------------------
+    //-------------------CRUD-employees Api----------------------------
     Route::get('/employees', [EmployeesController::class, 'index']);
     Route::get('/employees/{id}', [EmployeesController::class, 'show']);
     Route::post('/employees', [EmployeesController::class, 'store']);
     Route::put('/employees/{id}', [EmployeesController::class, 'update']);
-    Route::delete('/employees/{id}', [EmployeesController::class, 'destroy']);});
+    Route::delete('/employees/{id}', [EmployeesController::class, 'destroy']);
+});

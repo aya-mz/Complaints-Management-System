@@ -48,17 +48,20 @@ class AuthUsersController extends Controller
             'password'=>$request['password'],
             'OTP_code'=>null
         ]);       
-        return $user;
-        // $email=$request['email'];
-        // Mail::raw("Your verification code is: $code", function ($message) use ($email) {
-        //     $message->to($email)
-        //             ->subject('Email Verification Code');
-        // });
-
-        // return response()->json([
-        //     'message'=>'OTP code sent.',
-        //     'data'=>$user
-        // ]);
+        // return $user;
+        $code = rand(1000, 9999);
+        $email=$request['email'];
+        Mail::raw("Your verification code is: $code", function ($message) use ($email) {
+            $message->to($email)
+                    ->subject('Email Verification Code');
+        });
+        $user->OTP_code = $code;
+        $user->updated_at = now();
+        $user->save();
+        return response()->json([
+            'message'=>'OTP code sent.',
+            'data'=>$user
+        ]);
     }
 
     public function SendOTP(SendOTPCodeRequest $request){
@@ -113,7 +116,8 @@ class AuthUsersController extends Controller
             $phone_Number=$request['phone_Number_or_email'];
             //return $phone_Number; 
             $user=User::query()->where('phone_number','=',$phone_Number)->first();
-            if($user['updated_at']<=Carbon::now()->subHour()||$user['trying_count']<3){
+            if($user['updated_at']<=Carbon::now()->subHour()&&$user['trying_count']==3)$user->trying_count=0;
+            if($user['trying_count']<3){
                 if(!Auth::attempt(['phone_number' => $phone_Number, 'password' => $request['password']])){
                     $message='Phone number and password does not match with our record.';
                     $user->trying_count=$user['trying_count']+1;
@@ -153,7 +157,8 @@ class AuthUsersController extends Controller
                 'phone_Number_or_email.exists'=>'The selected email is invalid.'
             ]);
             $user=User::query()->where('email','=',$email)->first();
-            if($user['updated_at']>=Carbon::now()->subHour()&&$user['trying_count']<3){
+            if($user['updated_at']<=Carbon::now()->subHour()&&$user['trying_count']==3)$user->trying_count=0;
+            if($user['trying_count']<3){
                 if(!Auth::attempt(['email' => $email, 'password' => $request['password']])){
                     $message='Email and password does not match with our record.';
                     $user->trying_count=$user['trying_count']+1;

@@ -24,7 +24,6 @@ class AspectMiddleware
         $allAttributes = array_merge($classAttributes, $methodAttributes);
 
         // تنفيذ التابع الأصلي أولاً
-        $result = $controller->{$method}($request);
 
         foreach ($allAttributes as $attribute) {
             $instance = $attribute->newInstance();
@@ -37,19 +36,20 @@ class AspectMiddleware
             }
         }
 
-        $response = $next($request); // تنفيذ التابع
+        $result = $controller->{$method}($request);
+        // $response = $next($request); // تنفيذ التابع
         
         foreach ($allAttributes as $attribute) {
             $instance = $attribute->newInstance();
 
             if(method_exists($instance,'after')){
-                $aspectResponse = $instance->after($request,$response);
+                $aspectResponse = $instance->after($request,$result);
                 if($aspectResponse !== null){ // لو رجع Response، نوقف التابع
                     return $aspectResponse;
                 }
             }
         }
-        return $response;
+        return $result;
     }
 }
 

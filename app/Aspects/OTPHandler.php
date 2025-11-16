@@ -9,7 +9,8 @@ class OTPHandler
 {
     public function after($request, $result)
     {
-        $user =  $result;
+        $data=$request->getOriginalContent();
+        $user =  $data;
 
         if ($user) {
             $code = rand(1000, 9999);
